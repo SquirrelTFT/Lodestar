@@ -1,0 +1,57 @@
+/* Pace: your souls through a match against typical at your rank. Base rules first, phone rules last. */
+
+.pace-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 16px; }
+.pace-select {
+  height: 40px; max-width: 100%; padding: 0 12px;
+  background: var(--ink); border: 1px solid var(--line-2); border-radius: 10px; color: var(--text);
+}
+.pace-select:focus-visible { border-color: var(--gold); outline: 2px solid var(--gold); outline-offset: 2px; }
+
+.pace-sentence { max-width: 60ch; margin: 0 0 10px; font: 700 20px/1.35 var(--body); }
+.pace-sentence::before { content: ""; display: inline-block; width: 10px; height: 10px; margin: 0 12px 2px 0; border-radius: 50%; background: var(--line-2); }
+.pace-sentence.behind::before { background: var(--bad); }
+.pace-sentence.keeps::before { background: var(--good); }
+.pace-facts { max-width: 66ch; margin: -2px 0 16px; padding-left: 17px; color: var(--muted); font-size: 14px; }
+
+/* legend keys: the line styles differ as well as the colours, so the two lines never rely on colour alone */
+.pace-key { display: inline-block; flex: none; width: 24px; height: 0; border-top: 3px solid var(--c-you); }
+.pace-key.rank { border-top: 2px dashed var(--c-team); }
+.pace-key.mark { border-top: 2px dotted var(--bad-text); }
+
+.pace-line { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.pace-line.you { stroke: var(--c-you); stroke-width: 2.75; }
+.pace-line.rank { stroke: var(--c-team); stroke-width: 2; stroke-dasharray: 7 5; }
+.pace-dot { stroke: var(--panel); stroke-width: 2; }
+.pace-dot.you { fill: var(--c-you); }
+.pace-dot.rank { fill: var(--c-team); }
+.pace-label, .pace-mark-label {
+  font: 700 12px var(--body);
+  paint-order: stroke; stroke: var(--panel); stroke-width: 4px; stroke-linejoin: round;
+}
+.pace-label.you { fill: var(--gold); }
+.pace-label.rank { fill: var(--steel-text); }
+.pace-mark { stroke: var(--bad-text); stroke-width: 1.5; stroke-dasharray: 2 4; stroke-linecap: round; }
+.pace-mark-dot { fill: var(--panel); stroke: var(--bad-text); stroke-width: 2.5; }
+.pace-mark-label { fill: var(--bad-text); }
+.pace-axis { fill: var(--muted); }
+
+.pace-tip-gap { margin-top: 2px; padding-top: 4px; border-top: 1px solid var(--line-2); }
+.pace-readout { min-height: 1.5em; margin: 10px 0 0; color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.pace-notes { margin-top: 14px; }
+
+.pace-loading, .pace-error { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 6px 0; color: var(--muted); }
+.pace-loading .icon { color: var(--gold); }
+.pace-error { color: var(--bad-text); }
+.pace-error .icon { flex: none; }
+
+.pace-state { display: grid; justify-items: start; gap: 8px; padding: 6px 0 2px; }
+.pace-state h3 { font: 700 16px/1.2 var(--body); }
+.pace-state p { max-width: 58ch; color: var(--muted); }
+.pace-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .pace-sentence { font-size: 16px; }
+  .pace-controls .seg { width: 100%; }
+  .pace-controls .seg-btn { flex: 1; padding: 0 8px; }
+  .pace-select { width: 100%; }
+}

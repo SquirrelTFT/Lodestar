@@ -1,0 +1,78 @@
+/* extras: hero pool, patches and the recap. Base rules first, phone rules last. */
+
+/* ---- shared small pieces ---- */
+.quietline { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.quietline .icon { flex: none; color: var(--good); }
+.pool .empty, .patches .empty { padding-bottom: 4px; }
+
+/* ---- hero pool ---- */
+.pool-groups { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.pool-group { display: grid; grid-template-columns: 170px minmax(0, 1fr); align-items: start; gap: 10px 24px; min-width: 0; padding: 16px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-inner); }
+.pool-h { display: flex; align-items: center; gap: 8px; margin: 2px 0 0; font: 700 16px/1.2 var(--body); }
+.pool-keep .pool-h .icon { color: var(--good); }
+.pool-drop .pool-h .icon { color: var(--bad-text); }
+.pool-try .pool-h .icon { color: var(--gold); }
+.pool-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px 28px; list-style: none; margin: 0; padding: 0; }
+.pool-row { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 12px; align-items: start; }
+.pool-row .portrait { width: 44px; height: 44px; border-radius: 50%; font-size: 19px; }
+.pool-head { display: grid; gap: 6px; }
+.pool-name { font-size: 16px; }
+.pool-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pool-group .chip.neutral { background: var(--panel-3); }
+.pool-text { margin-top: 6px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.pool-none { margin: 2px 0 0; color: var(--muted); font-size: 14px; }
+.pool-steady { margin-top: 14px; }
+.pool-notes { margin-top: 14px; }
+
+/* ---- patches ---- */
+.patch-list { display: grid; gap: 14px; }
+.patch { display: grid; gap: 8px; padding: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-inner); }
+.patch-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+.patch-title { font: 700 16px/1.25 var(--body); overflow-wrap: anywhere; }
+.patch-title a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.patch-title a:hover { text-decoration-color: var(--gold); }
+.patch-date { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 14px; white-space: nowrap; }
+.patch-date .icon { width: 14px; height: 14px; }
+.patch-summary { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+.patch-heroes, .patch-after { display: block; font-size: 14px; line-height: 1.55; }
+.patch-heroes .icon, .patch-after .icon { display: inline-block; vertical-align: -2px; margin-right: 8px; width: 15px; height: 15px; color: var(--gold); }
+.patch-after { color: var(--muted); }
+.patch-hero-list { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.patches .fine { display: flex; align-items: flex-start; gap: 8px; }
+.patches .fine .icon { flex: none; margin-top: 2px; }
+
+/* patch markers on the Progress trend: a gold diamond, where deaths on the match graph are red triangles */
+.ch-event.patch .shape { fill: var(--gold); }
+.ch-event.patch:hover .shape, .ch-event.patch:focus .shape { fill: var(--gold-hover, var(--gold)); stroke: var(--text); }
+.patch-key { display: flex; align-items: center; gap: 8px; }
+.key-patch { display: inline-block; flex: none; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); border-radius: 1px; }
+
+/* ---- since you last opened ---- */
+.recap { border-color: var(--line-2); }
+.recap .tile-title { margin-bottom: 8px; }
+.recap-lede { color: var(--text); max-width: 70ch; }
+.recap-nums { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 14px; }
+.recap-num { display: grid; gap: 2px; min-width: 64px; }
+.recap-num b { font: 800 28px/1 var(--display); letter-spacing: 0.01em; }
+.recap-num span { color: var(--muted); font-size: 14px; }
+.recap-num.good b { color: var(--good); }
+.recap-num.bad b { color: var(--bad-text); }
+.recap-best { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+.recap-best .portrait { width: 38px; height: 38px; border-radius: 50%; font-size: 16px; flex: none; }
+.recap-lines { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; color: var(--muted); }
+.recap-lines li { display: flex; align-items: flex-start; gap: 9px; }
+.recap-lines .icon { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--gold); }
+.recap-close .icon { width: 14px; height: 14px; }
+
+@media (max-width: 980px) {
+  .pool-group { grid-template-columns: minmax(0, 1fr); }
+  .pool-h { margin-bottom: 4px; }
+}
+
+@media (max-width: 720px) {
+  .pool-group { padding: 12px; }
+  .patch { padding: 12px; }
+  .patch-date { white-space: normal; }
+  .recap-nums { gap: 10px 20px; }
+  .recap-num b { font-size: 20px; }
+}

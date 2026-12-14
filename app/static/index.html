@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#4a0f1c">
+<title>Lodestar</title>
+<meta name="description" content="Lodestar: your guide to a higher rank in Deadlock. Find what to work on, track your progress and share your stats.">
+<link rel="icon" type="image/svg+xml" href="/static/brand/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="/static/brand/apple-touch-icon.png">
+<link rel="preload" href="/static/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/features.css">
+<link rel="stylesheet" href="/static/titlebar.css">
+<link rel="stylesheet" href="/static/features/plan.css">
+<link rel="stylesheet" href="/static/features/pace.css">
+<link rel="stylesheet" href="/static/features/habits.css">
+<link rel="stylesheet" href="/static/features/people.css">
+<link rel="stylesheet" href="/static/features/notes.css">
+<link rel="stylesheet" href="/static/features/extras.css">
+<script src="/static/gate.js"></script>
+</head>
+<body>
+<script src="/static/titlebar.js"></script>
+
+<!-- Intro: the compass spins and zooms into its maroon centre, which fills the screen and then fades into the page. -->
+<div id="splash" class="splash" aria-hidden="true">
+  <svg class="splash-mark" id="splash-mark" viewBox="0 0 64 64" focusable="false">
+    <g id="splash-star">
+      <circle cx="32" cy="32" r="25" fill="none" stroke="#e2b04a" stroke-width="2" opacity=".6"/>
+      <polygon points="32,3 27,27 32,32" fill="#c8922a"/><polygon points="32,3 37,27 32,32" fill="#f4d58a"/>
+      <polygon points="61,32 37,27 32,32" fill="#e2b04a"/><polygon points="61,32 37,37 32,32" fill="#c8922a"/>
+      <polygon points="32,61 37,37 32,32" fill="#e2b04a"/><polygon points="32,61 27,37 32,32" fill="#c8922a"/>
+      <polygon points="3,32 27,37 32,32" fill="#e2b04a"/><polygon points="3,32 27,27 32,32" fill="#c8922a"/>
+      <circle id="splash-dot" cx="32" cy="32" r="3.6" fill="#8c2234"/>
+    </g>
+  </svg>
+</div>
+
+<!-- Icon sprite. Every icon is a 24x24 stroke drawing that inherits the surrounding text colour. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3C7.6 3 4 6.1 4 10.2c0 2.4 1.2 4.3 3 5.6V19a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3.2c1.8-1.3 3-3.2 3-5.6C20 6.1 16.4 3 12 3Z"/><circle cx="9" cy="10.8" r="1.7" fill="currentColor" stroke="none"/><circle cx="15" cy="10.8" r="1.7" fill="currentColor" stroke="none"/><path d="M10.2 20v-2.2M13.8 20v-2.2M12 13.6l-.9 1.7h1.8Z"/></symbol>
+    <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6.2 4h11.6L22 9.2 12 20.5 2 9.2Z"/><path d="M2 9.2h20M9.2 4 7.5 9.2 12 20.5l4.5-11.3L14.8 4"/></symbol>
+    <symbol id="i-helm" viewBox="0 0 24 24"><path d="M4.5 15.5a7.5 7.5 0 0 1 15 0V18h-15Z"/><path d="M3 18h18M12 8v4.5M8.5 12.5h7"/></symbol>
+    <symbol id="i-crosshair" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><path d="M12 2.5v5M12 16.5v5M2.5 12h5M16.5 12h5"/></symbol>
+    <symbol id="i-swords" viewBox="0 0 24 24"><path d="m14.5 17.5-11-11V3H7l11 11M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="m9.5 17.5 11-11V3H17L6 14M11 19l-6-6M8 16l-4 4M5 21l-2-2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.2" cy="9" r="2.5"/><path d="M17.2 14.2c2.3.3 3.8 2.1 3.8 4.8"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4.5-3.2 7.6-8 9-4.8-1.4-8-4.5-8-9V6Z"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 0 1-10 0Z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 14v4M8 21h8M9.5 18h5"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2.5-6 4 12 2.5-6H21"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="m12 6 7 11H5Z" fill="currentColor"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m12 18-7-11h14Z" fill="currentColor"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.8" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="8" cy="17" r="2.2"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m12 4 9 16H3Z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-hero" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6H21M8.5 12H21M8.5 18H21M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19h14"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4-6 4V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-login" viewBox="0 0 24 24"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5M10 8l4 4-4 4M14 12H4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M16 8l4 4-4 4M20 12H9"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 3.8 5.4 3.8 9s-1.3 6.6-3.8 9c-2.5-2.4-3.8-5.4-3.8-9S9.5 5.4 12 3Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="3"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#/" aria-label="Lodestar home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#e2b04a" stroke-width="2" opacity=".6"/><polygon points="32,3 27,27 32,32" fill="#c8922a"/><polygon points="32,3 37,27 32,32" fill="#f4d58a"/><polygon points="61,32 37,27 32,32" fill="#e2b04a"/><polygon points="61,32 37,37 32,32" fill="#c8922a"/><polygon points="32,61 37,37 32,32" fill="#e2b04a"/><polygon points="32,61 27,37 32,32" fill="#c8922a"/><polygon points="3,32 27,37 32,32" fill="#e2b04a"/><polygon points="3,32 27,27 32,32" fill="#c8922a"/><circle class="bm-dot" cx="32" cy="32" r="3.6"/></svg>
+      <span class="brand-name">Lodestar</span>
+    </a>
+
+    <nav class="nav" aria-label="Pages">
+      <a href="#/" data-route="analyse" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg><span>Analyse</span></a>
+      <a href="#/heroes" data-route="heroes"><svg class="icon" aria-hidden="true"><use href="#i-hero"/></svg><span>Heroes</span></a>
+      <a href="#/saved" data-route="saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg><span>Saved</span></a>
+    </nav>
+
+    <form id="search" class="search" role="search" autocomplete="off">
+      <label class="sr-only" for="player">Player name, Steam profile link or player ID</label>
+      <span class="search-field">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+        <input id="player" name="player" type="text" inputmode="search" spellcheck="false" maxlength="200"
+               placeholder="Name, Steam link or ID" required>
+      </span>
+      <button class="btn btn-primary" type="submit">Analyse</button>
+    </form>
+
+    <div class="account" id="account">
+      <button id="signin" class="btn btn-ghost signin" type="button" aria-label="Sign in with Steam" title="Sign in with Steam">
+        <svg class="icon" aria-hidden="true"><use href="#i-login"/></svg><span class="signin-label">Sign in with Steam</span>
+      </button>
+      <div id="signin-wait" class="signin-wait" hidden>
+        <span class="signin-wait-text">Waiting for Steam&hellip;</span>
+        <button id="signin-cancel" class="link-btn" type="button">Cancel</button>
+      </div>
+      <div id="signed" class="signed" hidden>
+        <button id="account-btn" class="account-btn" type="button" aria-expanded="false" aria-controls="account-menu">
+          <span id="account-avatar" class="account-avatar"></span>
+          <span id="account-name" class="account-name"></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
+        <div id="account-menu" class="account-menu" hidden>
+          <button id="menu-mine" class="menu-item" type="button"><svg class="icon" aria-hidden="true"><use href="#i-pulse"/></svg>My stats</button>
+          <a class="menu-item" href="#/saved"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg>Saved players</a>
+          <button id="menu-signout" class="menu-item" type="button"><svg class="icon" aria-hidden="true"><use href="#i-logout"/></svg>Sign out</button>
+        </div>
+      </div>
+      <p id="account-status" class="sr-only" role="status"></p>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+
+  <div id="page-analyse" class="page">
+
+  <!-- Landing: shown until the first analysis -->
+  <section id="landing" class="landing" aria-labelledby="landing-title">
+    <svg class="landing-ring" viewBox="0 0 200 200" aria-hidden="true">
+      <circle class="lr-track" cx="100" cy="100" r="82" pathLength="100"/>
+      <circle class="lr-fill" cx="100" cy="100" r="82" pathLength="100"/>
+      <line class="lr-notch" x1="100" y1="6" x2="100" y2="30" transform="rotate(48 100 100)"/>
+    </svg>
+    <div class="landing-copy">
+      <h1 id="landing-title">Find out what to work on next</h1>
+      <p>We compare your recent games with players at your rank on the same heroes, then point at the gaps that cost you the most.</p>
+      <ul class="landing-chips" aria-label="What gets measured">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-skull"/></svg>Deaths</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-gem"/></svg>Souls</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-helm"/></svg>Last hits</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-crosshair"/></svg>Accuracy</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-swords"/></svg>Kills</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg>Assists</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>Denies</li>
+      </ul>
+      <div id="landing-account" class="landing-account"></div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <div id="shell" class="shell" hidden>
+    <aside id="profile" class="profile" aria-label="Player"></aside>
+
+    <section class="content" aria-label="Analysis">
+      <div class="bar">
+        <div class="tabs">
+          <div class="tablist" role="tablist" aria-label="Sections">
+            <button class="tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Overview</span>
+            </button>
+            <button class="tab" role="tab" id="tab-insights" aria-controls="panel-insights" aria-selected="false" tabindex="-1" data-tab="insights" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Insights</span>
+            </button>
+            <button class="tab" role="tab" id="tab-progress" aria-controls="panel-progress" aria-selected="false" tabindex="-1" data-tab="progress" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>Progress</span>
+            </button>
+            <button class="tab" role="tab" id="tab-coach" aria-controls="panel-coach" aria-selected="false" tabindex="-1" data-tab="coach" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-target"/></svg><span>Coach</span>
+            </button>
+            <button class="tab" role="tab" id="tab-matches" aria-controls="panel-matches" aria-selected="false" tabindex="-1" data-tab="matches" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-list"/></svg><span>Matches</span>
+            </button>
+          </div>
+          <div class="more">
+            <button id="more-btn" class="more-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="more-pop" tabindex="-1">
+              <svg class="icon more-icon" aria-hidden="true"><use href="#i-more"/></svg><span class="more-label">More</span><svg class="icon more-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div id="more-pop" class="more-pop" role="tablist" aria-orientation="vertical" aria-label="More sections" hidden>
+              <button class="tab" role="tab" id="tab-map" aria-controls="panel-map" aria-selected="false" tabindex="-1" data-tab="map" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><span>Death map</span>
+              </button>
+              <button class="tab" role="tab" id="tab-heroes" aria-controls="panel-heroes" aria-selected="false" tabindex="-1" data-tab="heroes" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-hero"/></svg><span>Your heroes</span>
+              </button>
+              <button class="tab" role="tab" id="tab-people" aria-controls="panel-people" aria-selected="false" tabindex="-1" data-tab="people" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-users"/></svg><span>People</span>
+              </button>
+              <button class="tab" role="tab" id="tab-share" aria-controls="panel-share" aria-selected="false" tabindex="-1" data-tab="share" type="button">
+                <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg><span>Share</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="seg" role="group" aria-label="Compare against">
+            <button type="button" class="seg-btn" data-compare="current" aria-pressed="true">My rank</button>
+            <button type="button" class="seg-btn" data-compare="next" aria-pressed="false">One rank up</button>
+          </div>
+
+          <div class="filters-wrap">
+            <button id="filters-btn" class="btn btn-ghost" type="button" aria-expanded="false" aria-controls="filters">
+              <svg class="icon" aria-hidden="true"><use href="#i-sliders"/></svg><span>Filters</span>
+            </button>
+            <form id="filters" class="filters" hidden>
+              <label>Games to analyse
+                <input type="number" name="games" min="10" max="500" step="10" value="100">
+              </label>
+              <label>Baseline window (days)
+                <input type="number" name="days" min="7" max="90" value="30">
+              </label>
+              <label>Shortest match (min)
+                <input type="number" name="min_minutes" min="5" max="100" value="25">
+              </label>
+              <label>Longest match (min)
+                <input type="number" name="max_minutes" min="10" max="116" value="45">
+              </label>
+              <label class="wide">Compare against rank
+                <select name="tier">
+                  <option value="">Automatic, from the player's rank</option>
+                  <option value="1">Initiate</option><option value="2">Seeker</option><option value="3">Acolyte</option>
+                  <option value="4">Sentinel</option><option value="5">Mystic</option><option value="6">Ritualist</option>
+                  <option value="7">Emissary</option><option value="8">Oracle</option><option value="9">Phantom</option>
+                  <option value="10">Ascendant</option><option value="11">Eternus</option>
+                </select>
+              </label>
+              <div class="filters-actions">
+                <button type="button" class="btn btn-ghost" id="filters-reset">Reset</button>
+                <button type="submit" class="btn btn-primary">Apply</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <div id="view" class="view" aria-live="polite" tabindex="-1">
+        <div id="panel-overview" role="tabpanel" aria-labelledby="tab-overview"></div>
+        <div id="panel-insights" role="tabpanel" aria-labelledby="tab-insights" hidden></div>
+        <div id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden></div>
+        <div id="panel-coach" role="tabpanel" aria-labelledby="tab-coach" hidden>
+          <div class="grid">
+          <section id="coach-plan" class="slot" aria-label="Practice plan"></section>
+          <section id="coach-pace" class="slot" aria-label="Pace"></section>
+          <section id="coach-habits" class="slot" aria-label="Build habits"></section>
+          <section id="coach-pool" class="slot" aria-label="Hero pool"></section>
+          <section id="coach-patches" class="slot" aria-label="Patches"></section>
+          </div>
+        </div>
+        <div id="panel-matches" role="tabpanel" aria-labelledby="tab-matches" hidden></div>
+        <div id="panel-map" role="tabpanel" aria-labelledby="tab-map" hidden></div>
+        <div id="panel-heroes" role="tabpanel" aria-labelledby="tab-heroes" hidden></div>
+        <div id="panel-people" role="tabpanel" aria-labelledby="tab-people" hidden>
+          <div class="grid">
+          <section id="people-duo" class="slot" aria-label="Duos and nemeses"></section>
+          <section id="people-compare" class="slot" aria-label="Compare"></section>
+          <section id="people-notes" class="slot" aria-label="Notes and tags"></section>
+          </div>
+        </div>
+        <div id="panel-share" role="tabpanel" aria-labelledby="tab-share" hidden></div>
+        <div id="state" class="state" hidden></div>
+      </div>
+    </section>
+  </div>
+  </div>
+
+  <!-- All heroes -->
+  <section id="page-heroes" class="page page-heroes" aria-labelledby="heroes-title" hidden>
+    <div class="page-head">
+      <div>
+        <h1 id="heroes-title">Heroes</h1>
+        <p>Pick a hero to see its stats, popular items, proven builds and matchups.</p>
+      </div>
+      <div class="hero-tools">
+        <label class="hero-find">
+          <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">Find a hero</span>
+          <input id="hero-filter" type="search" placeholder="Find a hero" autocomplete="off" spellcheck="false" maxlength="40">
+        </label>
+        <div id="type-chips" class="type-chips" role="group" aria-label="Hero type" hidden></div>
+      </div>
+    </div>
+    <p id="hero-count" class="hero-count" aria-live="polite"></p>
+    <div id="hero-grid" class="hero-grid" role="list"></div>
+    <div id="hero-empty" class="state" hidden>
+      <span class="ic-chip"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></span>
+      <h2>No hero matches</h2>
+      <p>Check the spelling or clear the type filter.</p>
+    </div>
+    <div id="heroes-state" hidden></div>
+  </section>
+
+  <!-- Saved players -->
+  <section id="page-saved" class="page page-saved" aria-labelledby="saved-title" hidden>
+    <div class="page-head">
+      <div>
+        <h1 id="saved-title">Saved players</h1>
+        <p>Friends, pro players and anyone else you check often. Pick one to analyse them.</p>
+      </div>
+      <div id="saved-groups" class="type-chips" role="group" aria-label="Show" hidden></div>
+    </div>
+    <form id="saved-find" class="search find" role="search" autocomplete="off">
+      <label class="sr-only" for="saved-find-input">Find a player to save</label>
+      <span class="search-field">
+        <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+        <input id="saved-find-input" type="text" inputmode="search" spellcheck="false" maxlength="200"
+               placeholder="Find a friend or pro by name, to save them">
+      </span>
+    </form>
+    <div id="saved-me" class="saved-me"></div>
+    <p id="saved-count" class="hero-count" aria-live="polite"></p>
+    <div id="saved-grid" class="saved-grid" role="list"></div>
+    <div id="saved-empty" class="state" hidden>
+      <span class="ic-chip gold"><svg class="icon" aria-hidden="true"><use href="#i-bookmark"/></svg></span>
+      <h2>No saved players yet</h2>
+      <p>Search for a friend or pro player by name above, or analyse someone and press the bookmark on their card.</p>
+      <div class="state-actions"><a class="btn btn-primary" href="#/"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>Analyse a player</a></div>
+    </div>
+    <div id="saved-state" hidden></div>
+  </section>
+
+  <!-- One hero -->
+  <section id="page-hero" class="page page-hero" aria-label="Hero" hidden>
+    <a class="back" href="#/heroes"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>All heroes</a>
+    <div id="hero-view" class="view" aria-live="polite" tabindex="-1"></div>
+  </section>
+
+  <!-- One match -->
+  <section id="page-match" class="page page-match" aria-label="Match" hidden>
+    <a class="back" href="#/"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>Back to your matches</a>
+    <div id="match-view" class="view" aria-live="polite" tabindex="-1"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <details id="notes" class="notes" hidden>
+    <summary><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span>How these numbers are worked out</span></summary>
+    <ul id="notes-list"></ul>
+  </details>
+  <p>Data from the community <a href="https://deadlock-api.com" target="_blank" rel="noopener noreferrer">Deadlock API</a>. Not affiliated with Valve.</p>
+  <p class="foot-version">Lodestar 5.1. <a href="/?splash=1">Replay the intro</a> <a href="/privacy">Privacy</a></p>
+</footer>
+
+<dialog id="fav-dialog" class="dialog" aria-labelledby="fav-title">
+  <form id="fav-form" method="dialog">
+    <div class="dlg-head">
+      <span id="fav-avatar" class="dlg-avatar"></span>
+      <div>
+        <h2 id="fav-title">Save player</h2>
+        <p id="fav-sub" class="dlg-sub"></p>
+      </div>
+    </div>
+    <fieldset class="fav-groups">
+      <legend>Group</legend>
+      <div class="seg">
+        <label class="seg-radio"><input type="radio" name="group" value="friend"><span>Friend</span></label>
+        <label class="seg-radio"><input type="radio" name="group" value="pro"><span>Pro player</span></label>
+        <label class="seg-radio"><input type="radio" name="group" value="other"><span>Other</span></label>
+      </div>
+    </fieldset>
+    <label class="dlg-field">Nickname (optional)
+      <input id="fav-nick" name="nickname" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="How you want to see them">
+    </label>
+    <p id="fav-error" class="dlg-error" role="alert" hidden></p>
+    <div class="dlg-actions">
+      <button id="fav-remove" class="btn btn-ghost btn-danger" type="button">Remove</button>
+      <span class="grow"></span>
+      <button id="fav-cancel" class="btn btn-ghost" type="button">Cancel</button>
+      <button id="fav-save" class="btn btn-primary" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- The window's own title bar. Shown only inside Lodestar's own window (see static/titlebar.js); the buttons use
+     pywebview's bridge. Elsewhere it stays hidden. -->
+<div id="titlebar" class="titlebar" role="group" aria-label="Window">
+  <div class="tb-drag pywebview-drag-region">
+    <img class="tb-mark" src="/static/brand/mark.svg" alt="" width="18" height="18" draggable="false">
+    <span class="tb-name" id="tb-name">Lodestar</span>
+    <span class="tb-page" id="tb-page"></span>
+  </div>
+  <div class="tb-buttons">
+    <button type="button" class="tb-btn" id="tb-min" aria-label="Minimize">
+      <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 6.5h8"/></svg>
+    </button>
+    <button type="button" class="tb-btn tb-max" id="tb-max" aria-label="Maximize" data-state="normal">
+      <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false">
+        <rect class="tb-square" x="2.25" y="2.25" width="7.5" height="7.5" rx="1"/>
+        <g class="tb-restore"><path d="M4.25 4.25V2.75a.5.5 0 0 1 .5-.5h4.5a.5.5 0 0 1 .5.5v4.5a.5.5 0 0 1-.5.5h-1.5"/><rect x="2.25" y="4.25" width="5.5" height="5.5" rx="1"/></g>
+      </svg>
+    </button>
+    <button type="button" class="tb-btn tb-close" id="tb-close" aria-label="Close">
+      <svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="m2.5 2.5 7 7M9.5 2.5l-7 7"/></svg>
+    </button>
+  </div>
+</div>
+
+<script src="/static/splash.js" defer></script>
+<script src="/static/app.js" defer></script>
+<script src="/static/features/account.js" defer></script>
+<script src="/static/features/saved.js" defer></script>
+<script src="/static/features/search.js" defer></script>
+<script src="/static/features/charts.js" defer></script>
+<script src="/static/features/progress.js" defer></script>
+<script src="/static/features/insights.js" defer></script>
+<script src="/static/features/gradework.js" defer></script>
+<script src="/static/features/match.js" defer></script>
+<script src="/static/features/share.js" defer></script>
+<script src="/static/features/heatmap.js" defer></script>
+<script src="/static/features/plan.js" defer></script>
+<script src="/static/features/pace.js" defer></script>
+<script src="/static/features/habits.js" defer></script>
+<script src="/static/features/duo.js" defer></script>
+<script src="/static/features/compare.js" defer></script>
+<script src="/static/features/notes.js" defer></script>
+<script src="/static/features/pool.js" defer></script>
+<script src="/static/features/patches.js" defer></script>
+<script src="/static/features/recap.js" defer></script>
+</body>
+</html>

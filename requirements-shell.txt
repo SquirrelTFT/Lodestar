@@ -1,0 +1,5 @@
+# Optional: lets Lodestar open in its own window with its own title bar instead of an Edge or Chrome window.
+# "Install Lodestar.bat" tries to install this and carries on without it if that fails. Lodestar works the same
+# either way; only the window frame differs.
+pywebview==6.1
+pythonnet; sys_platform == "win32"

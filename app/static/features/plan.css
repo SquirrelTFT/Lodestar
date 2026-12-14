@@ -1,0 +1,61 @@
+/* Practice plan (Coach tab). Base rules first, the phone rules after them. */
+
+.plan { display: grid; align-content: start; }
+.plan-loading { min-height: 170px; }
+.plan-loading .quiet-line { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.plan-loading .quiet-line .icon { color: var(--steel); }
+
+.plan-offer, .plan-active { display: grid; grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.6fr); gap: 22px 28px; align-items: start; }
+.plan-left { display: grid; gap: 14px; min-width: 0; }
+.plan-right { display: grid; gap: 12px; min-width: 0; align-content: start; }
+
+.plan-pair { flex-wrap: wrap; }
+.plan-pair .num { font-size: 40px; }
+.plan-target { flex-basis: 100%; display: flex; align-items: baseline; gap: 10px; margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+.plan-target small { color: var(--muted); font-size: 14px; }
+.plan-target .num { font-size: 28px; }
+.plan-target span { color: var(--muted); font-size: 14px; }
+
+.plan-grade { display: flex; align-items: center; gap: 12px; font-weight: 700; }
+.plan-lede { color: var(--text); line-height: 1.5; max-width: 62ch; }
+.plan-rule { color: var(--muted); max-width: 62ch; }
+.plan-rule b { color: var(--text); }
+.plan-sentence { line-height: 1.5; max-width: 66ch; }
+.plan-tip { display: flex; gap: 10px; color: var(--muted); font-size: 14px; max-width: 62ch; }
+.plan-tip .icon { flex: none; color: var(--gold); margin-top: 3px; }
+.plan-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; color: var(--muted); font-size: 14px; max-width: 62ch; }
+.plan-note .icon { flex: none; color: var(--steel); margin-top: 2px; }
+.plan-verdict { display: flex; flex-wrap: wrap; gap: 8px; }
+.plan-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.plan-bar { height: 10px; border-radius: 99px; background: var(--panel-2); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.plan-bar > i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); border-radius: 99px; background: var(--gold); transition: width 0.6s var(--ease); }
+
+.plan-dots { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; list-style: none; margin: 0; padding: 0; }
+.plan-dot { aspect-ratio: 1; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--line-2); color: var(--muted); font: 700 12px/1 var(--body); font-variant-numeric: tabular-nums; min-width: 0; }
+.plan-dot.met { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.plan-dot.missed { background: var(--bad-soft); border-color: var(--bad); color: var(--bad-text); }
+.plan-dot.next { border-style: dashed; border-color: var(--gold); }
+.plan-dot.empty { opacity: 0.6; }
+.plan-key { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 14px; }
+.plan-key span { display: inline-flex; align-items: center; gap: 7px; }
+.plan-key span::before { content: ""; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--line-2); }
+.plan-key .k-met::before { background: var(--good-soft); border-color: var(--good); }
+.plan-key .k-missed::before { background: var(--bad-soft); border-color: var(--bad); }
+
+.plan-history .past li { grid-template-columns: 38px minmax(0, 1fr) auto auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-bar > i { transition: none; }
+}
+
+@media (max-width: 720px) {
+  .plan-offer, .plan-active { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .plan-pair .num { font-size: 28px; }
+  .plan-target .num { font-size: 20px; }
+  .plan-dots { gap: 4px; }
+  .plan-dot { font-size: 12px; border-width: 1.5px; }
+  .plan-actions .btn { flex: 1 1 auto; }
+  .plan-history .past li { grid-template-columns: 38px minmax(0, 1fr) auto; }
+  .plan-history .past-date { display: none; }
+}

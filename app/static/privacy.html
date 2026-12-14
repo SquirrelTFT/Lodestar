@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#4a0f1c">
+<meta name="robots" content="noindex">
+<title>Privacy - Lodestar</title>
+<link rel="icon" type="image/svg+xml" href="/static/brand/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/static/brand/favicon-32.png">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="stylesheet" href="/static/privacy.css">
+</head>
+<body>
+<div class="privacy-top">
+  <a class="brand" href="/" aria-label="Lodestar home">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="none" stroke="#e2b04a" stroke-width="2" opacity=".6"/><polygon points="32,3 27,27 32,32" fill="#c8922a"/><polygon points="32,3 37,27 32,32" fill="#f4d58a"/><polygon points="61,32 37,27 32,32" fill="#e2b04a"/><polygon points="61,32 37,37 32,32" fill="#c8922a"/><polygon points="32,61 37,37 32,32" fill="#e2b04a"/><polygon points="32,61 27,37 32,32" fill="#c8922a"/><polygon points="3,32 27,37 32,32" fill="#e2b04a"/><polygon points="3,32 27,27 32,32" fill="#c8922a"/><circle class="bm-dot" cx="32" cy="32" r="3.6"/></svg>
+    <span class="brand-name">Lodestar</span>
+  </a>
+</div>
+
+<main class="privacy">
+  <div class="page-head">
+    <div>
+      <h1>Privacy</h1>
+      <p>Lodestar shows stats from the community Deadlock API and keeps a little data so it can show your progress. This page says exactly what, and how to remove it.</p>
+    </div>
+  </div>
+
+  <div class="privacy-grid">
+    <section class="tile" aria-labelledby="p-local">
+      <h2 id="p-local">The Windows app keeps everything on your computer</h2>
+      <p>If you run Lodestar as an app on your own computer, your history, goals, plans and notes are saved in a folder on that computer and nowhere else. The only things it sends out are requests to the Deadlock API for the players you look up, and the Steam sign-in if you use it.</p>
+    </section>
+
+    <section class="tile" aria-labelledby="p-saved">
+      <h2 id="p-saved">What the website saves about you</h2>
+      <ul>
+        <li>The players you saved to check often, with the group and nickname you gave them.</li>
+        <li>Your focus goal and practice plan, and how they are going.</li>
+        <li>Notes and tags you write about matches and players. Only you can see them.</li>
+        <li>The finished games it found for your own account, so it can show progress over time.</li>
+        <li>When you last visited, so it can tell you what changed.</li>
+      </ul>
+      <p>If you sign in with Steam, Lodestar receives your public Steam ID and nothing else. It never sees your Steam password or email. If you don't sign in, a random visitor code in a cookie keeps your things apart from everyone else's, and what it holds is deleted after you stop coming back (30 days unless the site's owner chose another time). The cookie is used for nothing else.</p>
+    </section>
+
+    <section class="tile" aria-labelledby="p-api">
+      <h2 id="p-api">What it fetches about other players</h2>
+      <p>When you look up a player, Lodestar asks the Deadlock API for that player's public match statistics. Recent answers are held briefly in a cache so the site stays fast and within the API's limits. That cache is not linked to you.</p>
+    </section>
+
+    <section class="tile" aria-labelledby="p-optout">
+      <h2 id="p-optout">Players who opted out</h2>
+      <p>The Deadlock API lets players opt out of tracking. When the API tells Lodestar that a player has opted out, Lodestar deletes what it saved about that player and stops showing it. Lodestar finds out when someone next looks that player up, so it can take a while.</p>
+    </section>
+
+    <section class="tile" aria-labelledby="p-never">
+      <h2 id="p-never">What it does not do</h2>
+      <ul>
+        <li>No ads and no tracking or analytics scripts.</li>
+        <li>Nothing is sold or shared.</li>
+        <li>No account is created beyond what you save, and no email address is asked for.</li>
+      </ul>
+    </section>
+
+    <section class="tile" aria-labelledby="p-delete">
+      <h2 id="p-delete">Deleting your data</h2>
+      <p>Use <b>Delete my data</b> in the account menu at the top of the page. It removes everything saved under your Steam ID or visitor code, straight away: saved players, goals, plans, notes and your saved games. After that you start empty.</p>
+    </section>
+  </div>
+
+  <a class="back btn btn-ghost" href="/">Back to Lodestar</a>
+</main>
+</body>
+</html>

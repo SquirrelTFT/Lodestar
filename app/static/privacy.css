@@ -1,0 +1,14 @@
+/* The privacy page: the app's own tokens (app.css) with a simple reading layout. */
+.privacy { max-width: 880px; margin: 0 auto; padding: 8px 24px 56px; }
+.privacy .page-head { padding-top: 34px; }
+.privacy-grid { display: grid; gap: 16px; }
+.privacy .tile h2 { display: flex; align-items: center; gap: 9px; font: 700 17px/1.2 var(--body); margin-bottom: 10px; }
+.privacy .tile h2 .icon { color: var(--gold); }
+.privacy .tile p + p, .privacy .tile p + ul { margin-top: 10px; }
+.privacy .tile ul { padding-left: 20px; display: grid; gap: 6px; }
+.privacy .tile li::marker { color: var(--line-2); }
+.privacy .back { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; }
+.privacy-top { max-width: 880px; margin: 0 auto; padding: 18px 24px 0; }
+@media (max-width: 720px) {
+  .privacy, .privacy-top { padding-left: 16px; padding-right: 16px; }
+}

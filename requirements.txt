@@ -1,0 +1,6 @@
+# The versions Lodestar is tested with. They are exact on purpose: an unpinned install takes whatever is newest that day.
+# fastapi 0.167 needs Python 3.11 or newer.
+fastapi==0.167.0
+uvicorn==0.54.0
+deadlock-sdk==1.0.0
+pydantic==2.13.5

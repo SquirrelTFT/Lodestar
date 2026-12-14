@@ -1,0 +1,91 @@
+/* Lodestar: the custom title bar.
+   Only present in Lodestar's own window. static/titlebar.js puts the class "has-titlebar" on <html> before the first paint when
+   the window asks for it (?shell=1); everywhere else .titlebar stays out of sight and --titlebar-h is 0. */
+
+:root { --titlebar-h: 0px; }
+html.has-titlebar { --titlebar-h: 40px; scroll-padding-top: var(--titlebar-h); }
+
+.titlebar,
+.tb-grip { display: none; }
+
+html.has-titlebar .titlebar {
+  position: fixed; inset: 0 0 auto 0; z-index: 1100;
+  display: flex; align-items: stretch; justify-content: space-between;
+  height: var(--titlebar-h);
+  /* The same maroon as the header under it, a shade darker at the very top, so bar and header read as one piece. */
+  background: linear-gradient(180deg, #380a15 0%, var(--maroon-deep) 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+  user-select: none; -webkit-user-select: none;
+}
+
+.tb-drag {
+  display: flex; align-items: center; gap: 10px;
+  flex: 1; min-width: 0;
+  padding: 0 12px 0 16px;
+}
+.tb-mark { width: 18px; height: 18px; flex: none; }
+.tb-name { font: 800 16px/1 var(--display); letter-spacing: 0.04em; color: #fff; }
+.tb-page {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font: 500 13px/1 var(--body); color: #d7b3ba;
+}
+.tb-page:not(:empty)::before {
+  content: ""; display: inline-block; vertical-align: middle;
+  width: 1px; height: 14px; margin-right: 10px; background: rgba(226, 176, 74, 0.45);
+}
+
+.tb-buttons { display: flex; flex: none; }
+.tb-btn {
+  display: grid; place-items: center;
+  width: 46px; height: 100%;
+  padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: #e3c9ce;
+  transition: background-color 0.12s, color 0.12s;
+}
+.tb-btn svg {
+  width: 12px; height: 12px;
+  fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round;
+}
+.tb-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.tb-btn:active { background: rgba(255, 255, 255, 0.16); }
+.tb-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: -4px; border-radius: 0; }
+.tb-close:hover { background: var(--bad); color: #fff; }
+.tb-close:active { background: #c2283c; }
+
+/* The maximize button shows a single square, or two overlapping squares once the window is maximized. */
+.tb-max .tb-restore { display: none; }
+.tb-max[data-state="maximized"] .tb-square { display: none; }
+.tb-max[data-state="maximized"] .tb-restore { display: block; }
+
+/* Room for the bar, and the intro and the sticky player card start below it. */
+html.has-titlebar body { padding-top: var(--titlebar-h); }
+html.has-titlebar .splash { top: var(--titlebar-h); }
+html.has-titlebar .profile { top: calc(16px + var(--titlebar-h)); }
+
+/* A frameless window has no outline of its own, so draw a faint one (not when it fills the screen). */
+html.has-titlebar:not(.tb-maximized)::after {
+  content: ""; position: fixed; inset: 0; z-index: 1300; pointer-events: none;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+
+/* Handles around the window for resizing it. */
+html.has-titlebar .tb-grip { position: fixed; z-index: 1200; display: block; touch-action: none; }
+html.has-titlebar.tb-maximized .tb-grip { display: none; }
+.tb-grip-n { top: 0; left: 10px; right: 10px; height: 4px; cursor: ns-resize; }
+.tb-grip-s { bottom: 0; left: 10px; right: 10px; height: 4px; cursor: ns-resize; }
+.tb-grip-e { right: 0; top: 10px; bottom: 10px; width: 4px; cursor: ew-resize; }
+.tb-grip-w { left: 0; top: 10px; bottom: 10px; width: 4px; cursor: ew-resize; }
+.tb-grip-ne { top: 0; right: 0; width: 10px; height: 10px; cursor: nesw-resize; }
+.tb-grip-sw { bottom: 0; left: 0; width: 10px; height: 10px; cursor: nesw-resize; }
+.tb-grip-nw { top: 0; left: 0; width: 10px; height: 10px; cursor: nwse-resize; }
+.tb-grip-se { bottom: 0; right: 0; width: 10px; height: 10px; cursor: nwse-resize; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-btn { transition: none; }
+}
+
+/* A window made narrow: keep the name, drop the page title. */
+@media (max-width: 560px) {
+  .tb-page { display: none; }
+  .tb-drag { padding-left: 12px; }
+}

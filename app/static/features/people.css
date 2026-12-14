@@ -1,0 +1,93 @@
+/* People tab: duos, nemeses and compare. Base rules first, phone rules after them. */
+
+.pe-tile { display: grid; gap: 14px; align-content: start; }
+.pe-tile .tile-title { margin-bottom: 0; }
+.pe-tile .state { padding: 28px 12px; }
+.pe-intro, .pe-hint, .pe-foot, .pe-more { color: var(--muted); font-size: 14px; max-width: 72ch; }
+.pe-sub-title { font: 700 16px/1.2 var(--body); margin-top: 6px; }
+.pe-seg { padding: 3px; }
+.pe-seg .seg-btn { height: 34px; padding: 0 12px; font-size: 14px; white-space: nowrap; }
+
+/* a person's face and name */
+.pe-face { flex: none; width: 42px; height: 42px; border-radius: 12px; font-size: 18px; box-shadow: 0 0 0 1px var(--line-2); }
+.pe-face.sm { width: 28px; height: 28px; border-radius: 8px; font-size: 14px; }
+.pe-who, .pe-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.pe-name { display: grid; gap: 2px; min-width: 0; }
+.pe-name strong { overflow-wrap: anywhere; line-height: 1.2; }
+.pe-sub { color: var(--muted); font-size: 14px; }
+.pe-saved { display: inline-flex; align-items: center; gap: 5px; color: var(--gold); font-size: 14px; font-weight: 600; }
+.pe-saved .icon { width: 13px; height: 13px; }
+.pe-small { color: var(--muted); font-size: 14px; }
+
+/* duo and nemesis rows */
+.pe-list { display: grid; list-style: none; padding: 0; margin: 0; }
+.pe-row {
+  display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr) auto; align-items: center; gap: 12px 20px;
+  padding: 14px 0; border-top: 1px solid var(--line);
+}
+.pe-row:first-child { border-top: 0; padding-top: 4px; }
+.pe-body { display: grid; gap: 7px; min-width: 0; }
+.pe-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.pe-pair { display: inline-flex; flex-wrap: nowrap; align-items: baseline; gap: 8px; white-space: nowrap; }
+.pe-pair b { font-variant-numeric: tabular-nums; }
+.pe-key { color: var(--muted); font-size: 14px; }
+.pe-solo { color: var(--steel-text); }
+.pe-sentence { font-weight: 600; }
+.pe-verdict { color: var(--muted); font-size: 14px; }
+
+/* a win-rate bar; the tick marks the rate without them */
+.pe-bar { position: relative; height: 10px; border-radius: 6px; background: var(--panel-3); overflow: visible; }
+.pe-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--w, 0) * 100%); border-radius: 6px; background: var(--gold); min-width: 3px; }
+.pe-tick {
+  position: absolute; top: -4px; bottom: -4px; left: calc(var(--at, 0) * 100%); width: 3px; margin-left: -1px;
+  border-radius: 2px; background: var(--steel-text); box-shadow: 0 0 0 2px var(--panel);
+}
+
+/* compare */
+.pe-wrap { display: grid; gap: 14px; }
+.pe-pick { min-width: 220px; }
+.pe-result { display: grid; gap: 16px; }
+.pe-sides { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pe-side { display: grid; gap: 12px; align-content: start; padding: 14px; background: var(--panel-2); border: 1px solid var(--line); border-radius: var(--r-inner); min-width: 0; }
+.pe-overall { display: flex; align-items: center; gap: 12px; }
+.pe-overall .pe-sub { font-size: 14px; }
+.pe-why { color: var(--muted); font-size: 14px; }
+.pe-nograde { color: var(--muted); }
+.pe-ranknote { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; background: var(--gold-soft); border-radius: var(--r-inner); font-size: 14px; }
+.pe-ranknote .icon { flex: none; margin-top: 2px; color: var(--gold); }
+
+.pe-table { display: grid; gap: 4px; }
+.pe-colhead, .pe-crow { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); gap: 8px 14px; align-items: center; }
+.pe-colhead { padding: 0 10px; color: var(--muted); font-size: 14px; font-weight: 600; }
+.pe-colhead span { overflow-wrap: anywhere; }
+.pe-rows { display: grid; gap: 4px; list-style: none; padding: 0; margin: 0; }
+.pe-crow { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); }
+.pe-crow.result { box-shadow: inset 0 0 0 1px var(--line-2); }
+.pe-stat { font-weight: 600; }
+.pe-hero { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pe-cell { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-width: 0; padding: 4px 8px; border-radius: 8px; }
+.pe-cell.ahead { background: var(--gold-soft); box-shadow: inset 3px 0 0 var(--gold); }
+.pe-cell.none { color: var(--muted); }
+.pe-val { font-variant-numeric: tabular-nums; }
+.pe-owner { display: none; flex-basis: 100%; color: var(--muted); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+
+.pe-empty .btn .icon { color: inherit; }
+
+/* phones: rows become small cards, the label above two cells */
+@media (max-width: 720px) {
+  .pe-row { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .pe-row .btn { justify-self: start; }
+  .pe-sides { grid-template-columns: minmax(0, 1fr); }
+  .pe-colhead { display: none; }
+  .pe-crow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pe-crow .pe-stat { grid-column: 1 / -1; }
+  .pe-cell { align-items: flex-start; }
+  .pe-pick { min-width: 0; width: 100%; }
+  .pe-tile .tile-title .pe-seg { flex: 1 1 100%; }
+  .pe-seg .seg-btn { flex: 1; padding: 0 8px; font-size: 14px; }
+  .pe-owner { display: block; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pe-fill { transition: width 0.4s var(--ease); }
+}

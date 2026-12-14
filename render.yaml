@@ -1,0 +1,46 @@
+# Render blueprint for a public Lodestar (https://render.com/docs/blueprint-spec).
+#
+# TWO WAYS TO RUN IT
+#
+# 1. FREE (what this file does as written)
+#    Costs nothing, and loses data. A free Render web service has no disk: everything Lodestar saves lives in /tmp and is
+#    wiped every time the service restarts, redeploys or spins down after about 15 idle minutes. What that loses, for every
+#    visitor: saved players, goals, practice plans, notes, tags, history it had collected, and signed-in sessions (people
+#    simply sign in again). Nothing is lost that the Deadlock API cannot give back, except what visitors wrote themselves.
+#    The first visit after a spin-down also waits about a minute for the service to wake. Free services have a monthly hours
+#    limit too. Check Render's current free-tier page before relying on any of this: it changes.
+#
+# 2. PAID, WITH A DISK (history survives)
+#    Change `plan: free` to `plan: starter`, uncomment the `disk` block, and set LODESTAR_DATA_DIR to /data. The disk is
+#    what keeps the database across restarts. If the service then fails to start with "unable to open database file", the
+#    mounted folder belongs to root while the app runs as an unprivileged user; that has not been tested here.
+#
+# Either way: LODESTAR_PUBLIC_URL must be the exact https address people use (Render shows it after the first deploy; type it
+# in the dashboard, then redeploy), and LODESTAR_SECRET is generated for you.
+services:
+  - type: web
+    name: lodestar
+    runtime: docker
+    plan: free
+    # plan: starter
+    healthCheckPath: /api/health
+    autoDeploy: false
+    # disk:
+    #   name: lodestar-data
+    #   mountPath: /data
+    #   sizeGB: 1
+    envVars:
+      - key: LODESTAR_MODE
+        value: public
+      - key: LODESTAR_PUBLIC_URL
+        sync: false # asked for in the dashboard, for example https://lodestar.onrender.com
+      - key: LODESTAR_SECRET
+        generateValue: true # Render makes a long random value and keeps it
+      - key: LODESTAR_DATA_DIR
+        value: /tmp/lodestar # free plan: wiped on restart. Paid plan with a disk: /data
+      # Render's proxies connect from private addresses. Fill these in once you know them (docs/LAUNCH.md, "Visitor addresses");
+      # until then every visitor looks like the same address to the rate limiter, which is safe but strict.
+      # - key: FORWARDED_ALLOW_IPS
+      #   value: 10.0.0.0/8
+      # - key: LODESTAR_TRUSTED_PROXIES
+      #   value: 10.0.0.0/8

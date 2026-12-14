@@ -1,0 +1,139 @@
+# Builds LodestarSetup.exe on a real Windows machine, tests it, and hands it over.
+#
+# How to use it: on GitHub open the Actions tab, pick "Build Windows installer", press "Run workflow".
+# Tick "Publish a release" to also put LodestarSetup.exe on the Releases page, where it has a permanent download link:
+#   https://github.com/<owner>/<repo>/releases/latest/download/LodestarSetup.exe
+name: Build Windows installer
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a release with LodestarSetup.exe"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write # only used to attach the installer to a release
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install Lodestar's parts
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt pyinstaller==6.22.3
+          "version=$(python -c 'from app import __version__; print(__version__)')" >> $env:GITHUB_OUTPUT
+          "numeric=$(python tools/make_version_info.py --numeric)" >> $env:GITHUB_OUTPUT
+        id: setup
+
+      - name: Install the custom window (allowed to fail)
+        id: shell
+        continue-on-error: true
+        run: python -m pip install -r requirements-shell.txt
+
+      - name: Run the tests on Windows (informational)
+        continue-on-error: true
+        run: python -m pytest -q -p no:cacheprovider
+
+      - name: Package the app
+        run: |
+          python tools/make_version_info.py build/version_info.txt
+          pyinstaller --noconfirm --clean --distpath build/dist --workpath build/work lodestar.spec
+          $bundled = Test-Path build\dist\Lodestar\_internal\webview
+          "Custom window bundled: $bundled" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - name: Check the packaged app starts and serves
+        run: python tools/smoke_test.py build/dist/Lodestar/Lodestar.exe --version ${{ steps.setup.outputs.version }} --port 8791
+
+      - name: Build the installer
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress; }
+          & $iscc "/DAppVersion=${{ steps.setup.outputs.version }}" "/DAppVersionNumeric=${{ steps.setup.outputs.numeric }}" installer\lodestar.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Get-Item build\installer\LodestarSetup.exe | Select-Object Name, Length
+
+      - name: Install it silently, run the installed copy, uninstall
+        run: |
+          $dir = "$env:RUNNER_TEMP\LodestarInstalled"
+          Start-Process build\installer\LodestarSetup.exe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART","/TASKS=desktopicon","/DIR=$dir","/LOG=$env:RUNNER_TEMP\install.log" -Wait
+          if (-not (Test-Path "$dir\Lodestar.exe")) { Get-Content "$env:RUNNER_TEMP\install.log" -Tail 40; throw "Lodestar.exe was not installed" }
+          $menu = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Lodestar.lnk"
+          if (-not (Test-Path $menu)) { throw "The Start menu shortcut is missing" }
+          python tools/smoke_test.py "$dir\Lodestar.exe" --version ${{ steps.setup.outputs.version }} --port 8792
+          if ($LASTEXITCODE -ne 0) { throw "The installed copy failed its checks" }
+          Start-Process "$dir\unins000.exe" -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/NORESTART" -Wait
+          Start-Sleep -Seconds 3
+          if (Test-Path "$dir\Lodestar.exe") { throw "The uninstaller left Lodestar.exe behind" }
+          if (Test-Path $menu) { throw "The uninstaller left the Start menu shortcut behind" }
+          "Install, run and uninstall all worked."
+
+      - name: Open the real window and take a screenshot (informational)
+        continue-on-error: true
+        run: |
+          $data = "$env:RUNNER_TEMP\window-data"
+          New-Item -ItemType Directory -Force $data | Out-Null
+          $env:LODESTAR_DATA_DIR = $data
+          $p = Start-Process build\dist\Lodestar\Lodestar.exe -ArgumentList "--port","8793" -PassThru
+          Start-Sleep -Seconds 20
+          Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+          $bounds = [System.Windows.Forms.SystemInformation]::VirtualScreen
+          $bmp = New-Object System.Drawing.Bitmap $bounds.Width, $bounds.Height
+          [System.Drawing.Graphics]::FromImage($bmp).CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
+          New-Item -ItemType Directory -Force build\evidence | Out-Null
+          $bmp.Save("build\evidence\window.png")
+          Get-Process Lodestar -ErrorAction SilentlyContinue | Select-Object Id, MainWindowTitle, Responding | Format-Table | Out-String | Write-Host
+          Get-Content "$data\lodestar.log" -ErrorAction SilentlyContinue | Select-String "window|Custom|Using the standard" | ForEach-Object { $_.Line }
+          Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+
+      - name: Write the checksum
+        run: |
+          $hash = (Get-FileHash build\installer\LodestarSetup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  LodestarSetup.exe" | Out-File -Encoding ascii build\installer\LodestarSetup.exe.sha256
+          "SHA-256 $hash" | Tee-Object -FilePath $env:GITHUB_STEP_SUMMARY -Append
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LodestarSetup
+          path: |
+            build/installer/LodestarSetup.exe
+            build/installer/LodestarSetup.exe.sha256
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: window-evidence
+          path: |
+            build/evidence/
+            build/pyi.log
+          if-no-files-found: ignore
+
+      - name: Publish the release
+        if: github.event_name == 'push' || inputs.release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.setup.outputs.version }}
+          name: Lodestar ${{ steps.setup.outputs.version }}
+          body: |
+            Download **LodestarSetup.exe**, double-click it, and follow the three clicks. Your saved history is kept when you update.
+            Windows may show a blue "Windows protected your PC" page the first time, because this build is not code-signed yet:
+            choose **More info**, then **Run anyway**. The SHA-256 checksum is in `LodestarSetup.exe.sha256`.
+          files: |
+            build/installer/LodestarSetup.exe
+            build/installer/LodestarSetup.exe.sha256
